@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123b31">
+  <meta name="description" content="نور - رفيقك اليومي للقرآن والأذكار والعبادة والسكينة">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>نور | رفيقك اليومي</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙</button>
+      <div class="brand"><span class="brand-mark">☾</span><span>نور</span><small>رفيقك اليومي</small></div>
+      <button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">◐</button>
+    </header>
+
+    <main id="appMain">
+      <section class="page active" id="homePage">
+        <div class="greeting-card">
+          <div class="greeting-stars">✦　☾　✧</div>
+          <p class="eyebrow" id="todayDate">يوم جديد مليء بالخير</p>
+          <h1>السلام عليك 🌿</h1>
+          <p>اجعل لقلبك نصيبًا من الطمأنينة اليوم.</p>
+          <div class="next-prayer">
+            <div><span class="muted-light">الصلاة القادمة</span><strong id="nextPrayerName">جارٍ التحميل...</strong></div>
+            <div class="prayer-time" id="nextPrayerTime">--:--</div>
+          </div>
+          <div class="location-line" id="locationLabel">الموقع الافتراضي: القاهرة</div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">ابدأ من هنا</span><h2>مساحتك اليومية</h2></div><button class="text-btn" data-page="trackerPage">متابعة يومي</button></div>
+        <div class="quick-grid">
+          <button class="quick-tile" data-page="quranPage"><span class="tile-icon">📖</span><b>القرآن الكريم</b><small>اقرأ وتدبّر</small></button>
+          <button class="quick-tile" data-page="azkarPage"><span class="tile-icon">🤲</span><b>الأذكار</b><small>حصّن يومك</small></button>
+          <button class="quick-tile" data-page="prayerPage"><span class="tile-icon">🧭</span><b>الصلاة والقبلة</b><small>مواقيت واتجاه</small></button>
+          <button class="quick-tile" data-page="activitiesPage"><span class="tile-icon">✨</span><b>أنشطة ممتعة</b><small>تعلّم واكتشف</small></button>
+        </div>
+
+        <div class="daily-card">
+          <div class="card-topline"><span>✦ بطاقة اليوم</span><button class="text-btn" id="newCardBtn">بطاقة أخرى ↻</button></div>
+          <p class="daily-verse" id="dailyText">﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾</p>
+          <small id="dailySource">سورة الشرح، الآية ٥</small>
+          <div class="card-actions"><button class="soft-btn" id="shareCardBtn">مشاركة البطاقة ↗</button></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">حسب حالتك</span><h2>ماذا يحتاج قلبك؟</h2></div></div>
+        <div class="mood-row">
+          <button class="mood-chip" data-mood="calm">🌿 السكينة</button>
+          <button class="mood-chip" data-mood="patience">🌧 الصبر</button>
+          <button class="mood-chip" data-mood="thanks">💛 الشكر</button>
+          <button class="mood-chip" data-mood="forgiveness">🤍 الاستغفار</button>
+        </div>
+        <div class="quote-box" id="moodPreview">خذ نفسًا هادئًا، واذكر الله، ولا تحمل قلبك أكثر مما يحتمل.</div>
+      </section>
+
+      <section class="page" id="quranPage">
+        <div class="page-title"><span class="eyebrow">كلام الله</span><h1>القرآن الكريم</h1><p>اقرأ بتأنٍ، واجعل لك وردًا تحبه.</p></div>
+        <div class="panel">
+          <div class="row-between"><b>وردك اليومي</b><span class="pill" id="quranProgressLabel">٠ من ٥ آيات</span></div>
+          <div class="progress"><span id="quranProgress"></span></div>
+          <p class="small muted">ابدأ بالقليل، فالثبات أجمل من كثرة تنقطع.</p>
+        </div>
+        <div class="row-between section-heading compact"><h2>سور مختارة</h2><span class="small muted">نموذج قابل للتوسعة</span></div>
+        <div id="surahList" class="surah-list"></div>
+        <div id="reader" class="panel reader hidden">
+          <div class="row-between"><div><span class="eyebrow">صفحة القراءة</span><h2 id="readerTitle">سورة الفاتحة</h2></div><button class="icon-btn" id="closeReader">✕</button></div>
+          <div class="reader-controls"><button class="soft-btn" id="fontDown">A−</button><button class="soft-btn" id="fontUp">A+</button><button class="soft-btn" id="nightRead">🌙 ليلي</button></div>
+          <div id="verseArea" class="verse-area"></div>
+          <div class="row-between"><button class="soft-btn" id="playRecitation">▶ تشغيل التلاوة</button><button class="primary-btn" id="markRead">أنهيت ورد اليوم ✓</button></div>
+          <p class="small muted">التفسير المبسط المعروض مختصر للتعريف، ويُستحسن الرجوع إلى كتب التفسير المعتمدة.</p>
+        </div>
+      </section>
+
+      <section class="page" id="azkarPage">
+        <div class="page-title"><span class="eyebrow">ذكر يطمئن القلب</span><h1>الأذكار والمسبحة</h1><p>اختر وقت الذكر وابدأ على مهل.</p></div>
+        <div class="tabs" id="azkarTabs">
+          <button class="tab active" data-zkind="morning">الصباح</button><button class="tab" data-zkind="evening">المساء</button><button class="tab" data-zkind="sleep">النوم</button><button class="tab" data-zkind="after">بعد الصلاة</button>
+        </div>
+        <div id="azkarList" class="azkar-list"></div>
+        <div class="panel tasbih-panel">
+          <span class="eyebrow">مسبحتك الإلكترونية</span><h2>سبّح واذكر الله</h2>
+          <div class="tasbih-count" id="tasbihCount">٠</div>
+          <p class="muted small">التسبيحات في جلستك الحالية</p>
+          <button class="tasbih-button" id="tasbihTap" aria-label="زيادة التسبيح">سَبِّح</button>
+          <div class="row-center"><button class="soft-btn" id="tasbihReset">إعادة العداد</button><span class="pill" id="tasbihTotal">الإجمالي: ٠</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="prayerPage">
+        <div class="page-title"><span class="eyebrow">على موعد مع الصلاة</span><h1>الصلاة والقبلة</h1><p>المواقيت تقديرية حسب طريقة الحساب المختارة، ويمكن تحديث الموقع.</p></div>
+        <div class="panel">
+          <div class="row-between"><b>مواقيت اليوم</b><button class="text-btn" id="refreshPrayer">تحديث الموقع ↻</button></div>
+          <div class="prayer-list" id="prayerList"><div class="muted">جارٍ جلب المواقيت...</div></div>
+          <div class="small muted" id="prayerMethodNote">مصدر المواقيت: خدمة حساب مواقيت الصلاة عند توفر الإنترنت.</div>
+          <button class="soft-btn full-width" id="enableNotifications">تفعيل تنبيهات الصلاة</button>
+          <p class="tiny muted">التنبيه قبل الصلاة يحتاج السماح بالإشعارات، وقد لا يعمل في الخلفية على كل الأجهزة أو المتصفحات.</p>
+        </div>
+        <div class="panel qibla-panel">
+          <span class="eyebrow">اتجاه القبلة</span><h2>اتجه نحو الكعبة</h2>
+          <div class="compass-wrap"><div class="compass" id="compass"><span class="north">ش</span><span class="needle">▲</span><span class="kaaba">●</span></div></div>
+          <div class="qibla-degree" id="qiblaDegree">--°</div>
+          <p class="small muted" id="qiblaHint">اسمح بالوصول للموقع لحساب اتجاه القبلة.</p>
+          <button class="soft-btn" id="getQibla">تحديد موقعي</button>
+        </div>
+        <div class="panel">
+          <div class="row-between"><b>التاريخ الهجري</b><span class="pill" id="hijriDate">جارٍ التحميل</span></div>
+          <p class="small muted">قد يختلف التاريخ الهجري يومًا بحسب الرؤية والبلد.</p>
+        </div>
+      </section>
+
+      <section class="page" id="activitiesPage">
+        <div class="page-title"><span class="eyebrow">تعلم واستمتع</span><h1>أنشطة نور</h1><p>أسئلة قصيرة وقصص وعِبر مفيدة.</p></div>
+        <div class="panel quiz-panel">
+          <div class="row-between"><span class="eyebrow">تحدي اليوم</span><span class="pill" id="quizCounter">السؤال ١</span></div>
+          <h2 id="quizQuestion">ما السورة التي تُسمى أم الكتاب؟</h2>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="feedback hidden"></div>
+          <button class="primary-btn full-width" id="nextQuestion" disabled>السؤال التالي</button>
+          <div class="small muted" id="quizScore">نتيجتك: ٠ إجابات صحيحة</div>
+        </div>
+        <div class="section-heading"><h2>قصص وعِبر</h2></div>
+        <div class="story-list" id="storyList"></div>
+      </section>
+
+      <section class="page" id="trackerPage">
+        <div class="page-title"><span class="eyebrow">خطوات صغيرة</span><h1>يومي مع الله</h1><p>تابع ما تيسّر لك، بلا ضغط ولا مقارنة.</p></div>
+        <div class="panel">
+          <div class="row-between"><b>إنجازات اليوم</b><span class="pill" id="trackerCount">٠ من ٦</span></div>
+          <div class="progress"><span id="trackerProgress"></span></div>
+          <div class="tracker-list" id="trackerList"></div>
+          <button class="soft-btn full-width" id="resetTracker">بدء يوم جديد</button>
+        </div>
+        <div class="gentle-note">تذكّر: هذه المتابعة وسيلة للتشجيع وليست حكمًا على إيمانك أو قيمتك. 🌱</div>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <div class="page-title"><span class="eyebrow">كما تحب</span><h1>الإعدادات</h1><p>رتّب تجربتك بالطريقة التي تناسبك.</p></div>
+        <div class="panel settings-list">
+          <label>الاسم الظاهر<input id="userName" type="text" maxlength="24" placeholder="اكتب اسمك"></label>
+          <label>لون الواجهة<select id="accentSelect"><option value="green">أخضر زمردي</option><option value="sand">بيج هادئ</option><option value="blue">أزرق هادئ</option></select></label>
+          <label class="switch-row">الوضع الليلي<input type="checkbox" id="darkToggle"></label>
+          <label class="switch-row">إظهار بطاقة اليوم في الرئيسية<input type="checkbox" id="showCardToggle" checked></label>
+          <label class="switch-row">تذكير قبل الصلاة بـ ١٠ دقائق<input type="checkbox" id="preAlertToggle"></label>
+          <button class="primary-btn full-width" id="saveSettings">حفظ الإعدادات</button>
+        </div>
+        <div class="panel">
+          <h3>حول نور</h3><p class="small muted">نور تطبيق مساعد للعبادات والتعلّم. المحتوى الديني المختصر لا يغني عن أهل العلم والمصادر المعتمدة. راجع المواقيت المحلية عند اختلافها.</p>
+          <p class="tiny muted">الإصدار 1.0 · يعمل دون اتصال للأجزاء المحفوظة مسبقًا.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-item active" data-page="homePage"><span>⌂</span><small>الرئيسية</small></button>
+      <button class="nav-item" data-page="quranPage"><span>▤</span><small>القرآن</small></button>
+      <button class="nav-item" data-page="azkarPage"><span>۞</span><small>الأذكار</small></button>
+      <button class="nav-item" data-page="activitiesPage"><span>✧</span><small>الأنشطة</small></button>
+      <button class="nav-item" data-page="settingsPage"><span>☷</span><small>المزيد</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
